@@ -1,0 +1,12 @@
+<Project>
+
+  <Target Name="GenerateCoverageReport"
+          AfterTargets="VSTest"
+          Condition="'$(IsCoverageAggregator)' == 'true'">
+
+    <Exec Command="dotnet tool restore" />
+    <Exec Command='dotnet tool run reportgenerator -reports:"$(SolutionDir)tests/**/TestResults/**/coverage.cobertura.xml" -targetdir:"$(SolutionDir)/tests/CoverageReport" "-reporttypes:Html;TextSummary"' />
+
+  </Target>
+
+</Project>
